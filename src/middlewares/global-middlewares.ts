@@ -6,6 +6,7 @@ import passport from "passport";
 import session from "express-session";
 import { corsOptions } from "@/utils/corsOptions.js";
 import expressSessionOptions from "@/utils/expressSessionOptions.js";
+import cookieParser from "cookie-parser";
 
 const globalMiddlewares = (app: Express) => {
   // The middleware will attempt to compress response bodies for all request that traverse through the middleware
@@ -25,7 +26,7 @@ const globalMiddlewares = (app: Express) => {
   app.use(session(expressSessionOptions));
 
   // Middleware to parse cookies
-  // app.use(cookieParser());
+  app.use(cookieParser());
 
   // Middleware to parse incoming body
   app.use(bodyParser.json());

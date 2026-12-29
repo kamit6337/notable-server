@@ -9,7 +9,6 @@ import { authRepository } from "./auth.db.js";
 import { decrypt, encrypt } from "@/config/encrypt.js";
 import { env } from "@/config/env.js";
 import { cookieOptions } from "@/config/cookieOptions.js";
-import { cookiesObj } from "@/config/cookies.js";
 import sendValidatedResponse from "@/utils/sendValidatedResponse.js";
 import { loginCheckResponseSchema } from "./auth.response.js";
 import {
@@ -182,7 +181,7 @@ class AuthService {
     res: Response,
     next: NextFunction,
   ): Promise<void> {
-    const { token } = cookiesObj(req);
+    const { token } = req.cookies;
 
     if (!token) {
       throw new AppError("UnAuthenticated. Please login ", 403);
@@ -267,9 +266,9 @@ class AuthService {
   }
 
   async logout(req: Request, res: Response, next: NextFunction): Promise<void> {
-    const cookies = cookiesObj(req);
+    const cookiesObj = req.cookies;
 
-    Object.keys(cookies).forEach((cookie) => {
+    Object.keys(cookiesObj).forEach((cookie) => {
       res.clearCookie(cookie);
     });
 

@@ -1,4 +1,3 @@
-import { cookiesObj } from "@/config/cookies.js";
 import AppError from "@/config/app-error.js";
 import { decrypt } from "@/config/encrypt.js";
 import { TokenDecryptUserType } from "@/modules/auth/auth.types.js";
@@ -10,7 +9,7 @@ const protectRoute = async (
   next: NextFunction,
 ) => {
   try {
-    const { token } = cookiesObj(req);
+    const { token } = req.cookies;
 
     if (!token) {
       throw new AppError("UnAuthorized Access", 403);
