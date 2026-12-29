@@ -8,7 +8,6 @@
     "outDir": "./dist",
 
     "strict": true,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
 
@@ -19,9 +18,8 @@
     "noFallthroughCasesInSwitch": true,
 
     "ignoreDeprecations": "6.0",
-    "baseUrl": "./",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src/**/*"],
